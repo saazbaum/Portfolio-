@@ -1737,7 +1737,7 @@ const cashSeed = () => [
   { id: uid(), type: 'cash', sub: 'บัญชีกระแสรายวัน', inst: 'KBank (K PLUS)', name: 'บัญชีกระแสรายวัน KBank', qty: 1, cost: null, price: 2000, cur: 'THB' }
 ];
 const dflt = () => ({
-  mig1128: 1, mig1126: 1, mig1125: 1, mig1121: 1, momMig: 1, loanMig: 1, goldMig: 1, insMig: 1, gpfMig: 1, stkMig: 1, othMig: 1, cashMig: 1,
+  mig1129: 1, mig1128: 1, mig1126: 1, mig1125: 1, mig1121: 1, momMig: 1, loanMig: 1, goldMig: 1, insMig: 1, gpfMig: 1, stkMig: 1, othMig: 1, cashMig: 1,
   assets: [...seed(), insSeed(), gpfSeed(), ...stkSeed(), ...cashSeed(), othSeed()],
   hist: [], set: { ccy: 'USD', thb: 34.25, avatar: IMG.av, pname: 'Millions 💵🍀' }, imgMig: 1,
   tab: 'ov', sort: 'value', layout: 'v', theme: 'ALL', pfFilter: 'all',
@@ -1788,6 +1788,7 @@ function load() {
         if (k) k.price = 5000; else A.push({ id: uid(), type: 'cash', sub: 'บัญชีออมทรัพย์', inst: 'KBank (K PLUS)', name: 'K PLUS', qty: 1, cur: 'THB', price: 5000 });
         s.mig1128 = 1;
       }
+      if (!s.mig1129) { s.assets.push({ id: uid(), type: 'cash', sub: 'เงินสด', inst: 'เงินสดในมือ', name: 'เงินสด', qty: 1, cur: 'THB', price: 1200 }); s.mig1129 = 1; }
       if (!s.goldMig) { const x = s.assets.find(a => a.type === 'gold' && a.symbol === 'XAUT'); s.assets = s.assets.filter(a => !(a.type === 'gold' && a.symbol === 'XAUT')); if (!s.assets.some(a => a.type === 'gold')) s.assets.push(goldSeed(x ? +x.qty : 1.5)); s.goldMig = 1; }
       if (!s.insMig) { s.assets.push(insSeed()); s.insMig = 1; }
       if (!s.gpfMig) { s.assets.push(gpfSeed()); s.gpfMig = 1; }
