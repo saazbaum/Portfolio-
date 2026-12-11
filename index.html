@@ -1737,7 +1737,7 @@ const cashSeed = () => [
   { id: uid(), type: 'cash', sub: 'บัญชีกระแสรายวัน', inst: 'KBank (K PLUS)', name: 'บัญชีกระแสรายวัน KBank', qty: 1, cost: null, price: 2000, cur: 'THB' }
 ];
 const dflt = () => ({
-  mig1130: 1, mig1129: 1, mig1128: 1, mig1126: 1, mig1125: 1, mig1121: 1, momMig: 1, loanMig: 1, goldMig: 1, insMig: 1, gpfMig: 1, stkMig: 1, othMig: 1, cashMig: 1,
+  mig1131: 1, mig1130: 1, mig1129: 1, mig1128: 1, mig1126: 1, mig1125: 1, mig1121: 1, momMig: 1, loanMig: 1, goldMig: 1, insMig: 1, gpfMig: 1, stkMig: 1, othMig: 1, cashMig: 1,
   assets: [...seed(), insSeed(), gpfSeed(), ...stkSeed(), ...cashSeed(), othSeed()],
   hist: [], set: { ccy: 'USD', thb: 34.25, avatar: IMG.av, pname: 'Millions 💵🍀' }, imgMig: 1,
   tab: 'ov', sort: 'value', layout: 'v', theme: 'ALL', pfFilter: 'all',
@@ -1800,6 +1800,13 @@ function load() {
         if (b) (b.pendAdd = b.pendAdd || []).push(add);
         else A.push({ id: uid(), type: 'crypto', symbol: 'BTC', name: 'Bitcoin', cgId: 'bitcoin', binance: 'BTCUSDT', qty: 0, cost: null, price: 0, pend: add });
         s.mig1130 = 1;
+      }
+      if (!s.mig1131) {
+        const A = s.assets, bank = /กรุงไทย|krungthai|ktb|กสิกร|k\s*plus|kplus|kbank/i;
+        A.filter(a => a.type === 'crypto' && /^ethfi$/i.test(a.symbol || '')).forEach(a => { a.qty = 10000; if (a.wk) a.qtyOv = 10000; });
+        const c = A.find(x => x.type === 'cash' && !bank.test((x.name || '') + ' ' + (x.inst || '')) && (/เงินสด/.test(x.name || '') || x.sub === 'เงินสด'));
+        if (c) c.price = 7800; else A.push({ id: uid(), type: 'cash', sub: 'เงินสด', inst: 'เงินสดในมือ', name: 'เงินสด', qty: 1, cur: 'THB', price: 7800 });
+        s.mig1131 = 1;
       }
       if (!s.mig1129 && !s.mig1130) { s.assets.push({ id: uid(), type: 'cash', sub: 'เงินสด', inst: 'เงินสดในมือ', name: 'เงินสด', qty: 1, cur: 'THB', price: 1200 }); s.mig1129 = 1; }
       if (!s.goldMig) { const x = s.assets.find(a => a.type === 'gold' && a.symbol === 'XAUT'); s.assets = s.assets.filter(a => !(a.type === 'gold' && a.symbol === 'XAUT')); if (!s.assets.some(a => a.type === 'gold')) s.assets.push(goldSeed(x ? +x.qty : 1.5)); s.goldMig = 1; }
